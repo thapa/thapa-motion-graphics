@@ -116,3 +116,7 @@ git clone https://github.com/thapa/thapa-motion-graphics.git "$HOME\.claude\skil
 - It was built and tested on Windows 11. Mac and Linux should work, but have not been tested yet.
 - The brands, people and stories in the previews are invented.
 - The fonts are open fonts under the SIL Open Font License, and 3D uses [three.js](https://threejs.org) under the MIT License. Their licence texts are beside the files.
+
+## Licence
+
+[MIT](LICENSE). You may use, change and share this skill, also for paid work, as long as you keep the copyright notice. The fonts and three.js keep their own licences.
