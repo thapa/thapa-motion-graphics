@@ -1,0 +1,11 @@
+// node core/shots.mjs <project folder> <times: 1,2.5 or 0:4:12 (from:to:count)> [--fmt wide] [--cols 4] [--scale .5] [--n 10] [--out sheet.jpg] [--jobs 4] [--full]
+import { mkdirSync, rmSync, renameSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import path from 'node:path'; import os from 'node:os'; import { capture, FORMATS } from './capture.mjs';
+const a = process.argv.slice(2), o = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : a[i + 1]; }, dir = path.resolve(a[0]), fmt = o('fmt', 'wide'), full = a.includes('--full');
+const times = a[1].split(',').flatMap(s => { if (!s.includes(':')) return [+s]; const [x, y, n] = s.split(':').map(Number); return Array.from({ length: n }, (_, i) => x + (y - x) * i / (n - 1)); });
+const scale = +o('scale', full ? 1 : .5), cols = +o('cols', fmt === 'wide' ? 4 : 6), out = path.resolve(o('out', path.join(dir, 'shots', 'sheet.jpg'))), tmp = path.join(os.tmpdir(), 'shots' + process.pid); mkdirSync(tmp, { recursive: true }); mkdirSync(path.dirname(out), { recursive: true });
+const t0 = Date.now(), J = Math.min(+o('jobs', 4), times.length), size = Math.ceil(times.length / J);
+// several browsers share the work; each writes its own numbered pictures, then they are put in order
+await Promise.all(Array.from({ length: J }, async (_, j) => { const part = times.slice(j * size, (j + 1) * size); if (!part.length) return; await capture({ dir, fmt, scale, times: part, n: +o('n', 8), out: path.join(tmp, `j${j}-%03d.jpg`) }); part.forEach((_, i) => renameSync(path.join(tmp, `j${j}-${String(i + 1).padStart(3, '0')}.jpg`), path.join(tmp, String(j * size + i + 1).padStart(3, '0') + '.jpg'))); }));
+if (times.length === 1) execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, '001.jpg'), '-q:v', '2', out]);
+else { const r = Math.ceil(times.length / cols), cw = Math.round((+o('width', 1920) - 6 * (cols - 1)) / cols); execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '1', '-i', path.join(tmp, '%03d.jpg'), '-vf', `scale=${cw}:-2:flags=lanczos,tile=${cols}x${r}:padding=6:color=0x222222`, '-frames:v', '1', '-q:v', '2', out]); }
+rmSync(tmp, { recursive: true, force: true }); console.log(out, ((Date.now() - t0) / 1000).toFixed(1) + ' s');

@@ -1,0 +1,9 @@
+// Moments are written in the film's own seconds and moved onto a 100 bpm beat by `stretch`.
+import { toVideo } from '../../../core/time.mjs';
+const stretch = [[0, 0], [2.4, 2.4], [4.3, 4.8], [6.86, 7.2], [11.74, 12], [13.5, 13.8], [15.16, 15.6], [18.4, 18.9]], v = t => toVideo(stretch, t), words = (t, n, gap) => Array.from({ length: n }, (_, i) => [v(t + i * gap), 'word', { i }]);
+export default { style: 'dot-and-ribbon', bpm: 100, seed: 4, stretch,
+  parts: [[0, 'thin'], [2.4, 'build'], [4.8, 'full'], [12, 'rest'], [13.8, 'thin'], [15, 'hush'], [15.6, 'home']],
+  cues: [...words(.1, 5, .19), [v(1.84), 'swish', { d: .5, g: .1, up: 0 }], ...words(2.42, 4, .045), [v(2.88), 'pop', { i: 2 }], ...words(3.02, 4, .045), [v(3.4), 'ring', { d: .45 }], [v(3.88), 'bell', { g: .045 }], [v(4.02), 'swish', { d: .55, g: .2 }],
+    [v(4.72), 'land', { g: .22 }], ...[0, 1, 2, 3].map(i => [v(4.76 + i * .1), 'pop', { i, g: .15 }]), ...words(4.88, 2, .13), ...words(5.18, 2, .13), [v(5.92), 'ping'], [v(6.36), 'drop'], [v(6.86), 'grow', { d: .34 }], [v(6.92), 'swish', { d: .7, g: .24 }], [v(7.24), 'pop', { i: 1 }], [v(7.54), 'ping'], [v(8.12), 'swish', { d: .4, g: .14, up: 0 }],
+    [v(8.32), 'pop', { i: 0 }], [v(8.56), 'type', { n: 20, d: .85 }], ...[0, 1, 2, 3, 4].map(i => [v(8.76 + i * .16), 'pop', { i, g: .13 }]), [v(10.15), 'swish', { d: .5, g: .13 }], [v(10.62), 'land', { g: .18 }], [v(11.3), 'click'], [v(11.44), 'drop'], [v(11.72), 'grow', { d: .28 }],
+    [v(11.78), 'pop', { i: 1, g: .24 }], [v(12.62), 'click'], [v(12.88), 'swish', { d: .3, g: .12, up: 0 }], [v(13.48), 'grow', { d: .28 }], [v(13.6), 'pop', { i: 0, g: .24 }], [v(14.06), 'ring', { d: .5, g: .06 }], [v(14.52), 'ring', { d: .45, g: .045 }], [v(15.0), 'swish', { d: .4, g: .16 }], ...words(15.18, 4, .06), ...words(15.52, 4, .12), [v(16.08), 'pop', { i: 3, g: .16 }], [v(16.62), 'bell', { g: .035 }]] };

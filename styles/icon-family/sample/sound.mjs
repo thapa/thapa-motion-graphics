@@ -1,0 +1,13 @@
+// 116 beats a minute, every scene starts on a beat. One beat of silence before the name, with nothing in it but a blink.
+const b = n => n * 60 / 116, seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)), at = n => u => b(n) + u, s1 = at(5), s2 = at(9), s3 = at(12), s4 = at(16), s5 = at(20), s6 = at(26), s7 = at(29), s8 = at(33), s9 = at(39), s10 = at(44), s11 = at(48);
+const FIX = ['glass', 'rubber', 'cloth', 'tin', 'wood', 'wool'];
+export default { style: 'icon-family', bpm: 116, seed: 2,
+  parts: [[0, 'full'], [b(5), 'build'], [b(9), 'rest'], [b(12), 'thin'], [b(16), 'full'], [b(20), 'build'], [b(26), 'rest'], [b(28), 'hush'], [b(29), 'build'], [b(33), 'full'], [b(39), 'build'], [b(44), 'full'], [b(47), 'hush'], [b(48), 'home']],
+  cues: [...[s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11].flatMap((s, i) => [3, 4, 8].includes(i + 1) ? [[s(0), 'lid']] : [[s(0), 'tuck', { g: i === 10 ? .08 : .12 }], ...(i === 10 ? [] : [[s(0), 'unfold']])]),
+    [0, 'cut', { g: .46 }], [0, 'crowd', { n: 5, d: .5, g: .14 }], [1.05, 'blink', { g: .14 }], ...seq(4, i => [s1(i * b(1)), 'row', { i: 4 - i, g: .3 }]), [s1(0), 'cut', { i: 2, g: .34 }],
+    [s2(0), 'cut', { i: -3, g: .4 }], [s2(0), 'photo', { g: .34 }], [6.56, 'blink', { g: .14 }], [s3(0), 'cut', { i: 0, g: .34 }], [s3(0), 'tv', { g: .2 }], [s3(.1), 'strip'], [s3(.26), 'words', { n: 6, g: .12 }], [s3(b(2)), 'thing', { what: 'glass', g: .16, pan: .5 }],
+    [s4(0), 'cut', { i: 5 }], [s4(.04), 'crowd', { n: 9, d: b(1.125), g: .26 }], [9.31, 'blink', { g: .14 }], [s5(0), 'cut', { i: 0, g: .3 }], ...seq(6, i => [s5(i * b(1)), 'row', { i, g: .3 }]), ...seq(6, i => [s5(i * b(1) + .03), 'thing', { what: FIX[i], g: .24, pan: -.3 }]),
+    [s6(0), 'cut', { i: 3, g: .4 }], [s6(.1), 'dial', { d: b(2) - .12, n: 22, g: .24 }], [s6(b(2)), 'ding', { g: .24 }], [s7(0), 'cut', { i: -2, g: .36 }], [s7(0), 'paper', { g: .4 }], [14.82, 'blink', { g: .2 }],
+    [s8(0), 'cut', { i: 0, g: .34 }], ...seq(4, i => [s8(i * b(1.5)), 'step', { i, g: .3 }]), [s9(0), 'cut', { i: 4 }], [s9(.03), 'crowd', { n: 9, d: .32, g: .13 }], [s9(b(1.35)), 'flip', { n: 24, d: .5, g: .2 }], [s9(b(1.3) + .2), 'words', { n: 5, gap: .035, g: .16 }], [s9(b(2.7)), 'fall', { n: 30, d: 1.1, g: .14 }],
+    [s10(0), 'cut', { i: 0 }], [s10(.02), 'crowd', { n: 10, d: .4, g: .2 }], ...seq(2, i => [s10(b(1 + i)), 'jump', { g: .13 }]), [s10(b(3.2)), 'blink', { g: .24 }],
+    [s11(0), 'cut', { g: .46, i: 0 }], [s11(.03), 'fold', { d: b(1) - .03 }], [s11(b(1) + .1), 'slide'], ...seq(5, i => [s11(b(1.5) + i * b(.125)), 'letter', { i }]), [s11(b(2.5)), 'words', { n: 3, g: .14 }], [s11(1.75), 'blink', { g: .16, pan: -.3 }]] };

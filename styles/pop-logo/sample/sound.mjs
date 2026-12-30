@@ -1,0 +1,4 @@
+// Every knock is a cut: the same list of moments as in film.js.
+const B = [0, .26, .44, .64, .86, 1.04, 1.22, 1.40, 1.58, 1.80, 2.02, 2.24, 2.46, 2.72, 3.12, 3.45, 3.78, 4.15, 4.5, 4.9, 5.2, 5.6, 6.0, 6.35, 7.0, 7.25], LOW = [0, 3, 5, 8, 10, 13, 14, 16, 19, 21, 22, 24];
+export default { style: 'pop-logo', bpm: 100, seed: 4, parts: [[0, 'bare'], [6.0, 'low'], [6.35, 'bare'], [7.86, 'home']],
+  cues: [...B.map((t, i) => [t, LOW.includes(i) ? 'deep' : 'hit', { i }]), ...[0, 1, 2, 3].map(i => [2.52 + i * .045, 'key', { i }]), [2.8, 'type', { d: .28, n: 9 }], [3.45, 'slide', { d: .22 }], [3.78, 'slide', { d: .3, side: -.3 }], [4.15, 'slide', { d: .3 }], [4.5, 'slide', { d: .25, side: 0 }], [6.02, 'roll', { d: .32 }], [6.45, 'type', { d: .2, n: 5, g: .1 }], [7.41, 'crumble', { d: .42 }], [7.86, 'last'], [8.14, 'lift'], ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => [8.66 + i * .045, 'dot', { i, g: .05 }])] };

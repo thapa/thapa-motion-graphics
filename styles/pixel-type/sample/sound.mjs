@@ -1,0 +1,13 @@
+// 112 beats a minute and every scene starts on a beat. The groove stops for one beat before the name, and only the sticker is left hopping.
+const b = n => n * 60 / 112, seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)), at = n => u => b(n) + u, s1 = at(4), s2 = at(7), s3 = at(11), s4 = at(15), s5 = at(19), s6 = at(23), s7 = at(27), s8 = at(31), s9 = at(35), s10 = at(40);
+export default { style: 'pixel-type', bpm: 112, seed: 3,
+  parts: [[0, 'build'], [b(4), 'full'], [b(9), 'hush'], [b(11), 'thin'], [b(15), 'full'], [b(19), 'build'], [b(21), 'full'], [b(27), 'rest'], [b(31), 'build'], [b(35), 'full'], [b(39), 'hush'], [b(40), 'home']],
+  cues: [...[s1, s2, s3, s4, s5, s6, s7, s8, s9, s10].flatMap((s, i) => [[s(0), 'rush', { g: i === 9 ? .045 : .07 }], [s(0), 'spread']]), [s5(b(2)), 'spread', { g: .06 }],
+    [0, 'cut', { g: .5 }], [.02, 'type', { d: .4, n: 14 }], [0, 'shelf', { d: .6, g: .08 }],
+    [s1(0), 'cut', { i: 1 }], ...seq(3, i => [s1(i * b(1)), 'row', { i, g: .09 }]), [s2(0), 'cut', { i: 2 }], [s2(.02), 'wave', { d: b(2) - .06, g: .08 }], [s2(.1), 'type', { n: 15, d: .3 }], [s2(b(2)), 'cut', { i: -3, g: .46 }], [s2(b(2)), 'drain', { d: .8, g: .1 }], [s2(b(2)), 'type', { n: 14, d: .25 }], [s2(b(3)), 'hop', { i: -5, g: .22, hl: .5 }],
+    [s3(0), 'cut', { i: 0 }], [s3(.03), 'keys', { n: 6 }], [s3(.24), 'keys', { n: 14, cps: 60, g: .09 }], [s3(.48), 'no'], [s3(.6), 'keys', { n: 17, cps: 44, g: .13 }], [s3(1.06), 'keys', { n: 14, cps: 60, g: .09 }], [s3(1.3), 'no', { g: .12 }],
+    [s4(0), 'cut', { i: 3, g: .46 }], [s4(.02), 'scan', { d: 2 }], [s4(.14), 'type', { n: 22, d: .42 }], [s5(0), 'cut', { i: 1 }], ...seq(7, i => [s5(b(.25) + i * b(.25)), 'flip', { i }]), [s5(b(2)), 'cut', { i: 4 }], ...seq(3, i => [s5(b(2) + i * b(.25)), 'card', { i }]), [s5(b(2)), 'type', { n: 13, d: .3 }], [s5(b(3)), 'yes'],
+    [s6(0), 'cut', { i: 0 }], [s6(0), 'block', { d: .2 }], [s6(b(.36)), 'block', { i: 1, d: .22 }], [s6(b(2)), 'row', { i: 1, g: .06 }], [s6(b(3)), 'row', { i: 0, g: .06 }],
+    [s7(0), 'cut', { i: 2 }], [s7(.16), 'type', { n: 15, d: .3 }], [s7(b(.5)), 'throw', { d: b(2), g: .06 }], [s7(b(2.5)), 'land', { g: .4 }], [s8(0), 'cut', { i: 0 }], [s8(.14), 'bubble'], ...seq(7, i => [s8(i * b(.5) + .08), 'tick', { i, g: .16 }]), [s8(.22), 'type', { n: 15, d: .3, g: .07 }], [s8(b(3.25)), 'yes', { i: 5 }],
+    [s9(0), 'cut', { i: 3 }], [s9(0), 'shelf'], [s9(.1), 'type', { n: 22, d: .5 }], [s9(.6), 'type', { n: 14, d: .3, i: 1 }], [s9(b(2)), 'yes'], [s9(b(4)), 'hop', { i: 0, g: .3, hl: .4 }],
+    [s10(0), 'cut', { g: .5, i: 0 }], [s10(.3), 'slide', { d: .52 }], [s10(b(1.1)), 'name', { d: .64 }], [s10(b(3)), 'hop', { i: 12, g: .3, hl: .4 }], [s10(b(3)), 'type', { n: 24, d: .4, g: .08 }]] };

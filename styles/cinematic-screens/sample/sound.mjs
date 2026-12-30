@@ -1,0 +1,9 @@
+// Written in the film's own seconds and moved onto 72 beats a minute by `stretch`: a statement is two beats, a step of the product three or four.
+import { toVideo } from '../../../core/time.mjs';
+const b = n => n * 60 / 72, stretch = [[0, 0], [3.05, b(4)], [4.75, b(6)], [6.5, b(8)], [9, b(11)], [12.5, b(15)], [15.3, b(18)], [18, b(21)], [20.7, b(24)], [22.9, b(27)], [25.6, b(27) + 2.9]], v = t => toVideo(stretch, t), at = (t, name, o) => [v(t), name, o], seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+export default { style: 'cinematic-screens', bpm: 72, seed: 5, stretch,
+  parts: [[0, 'thin'], [b(4), 'build'], [b(6), 'build'], [b(8), 'rest'], [b(11), 'full'], [b(15), 'full'], [b(18), 'full'], [b(21), 'full'], [b(24), 'rest'], [b(26.6), 'hush'], [b(27), 'home']],
+  cues: [at(0, 'gather', { n: 5, d: .22 }), at(.75, 'lamps', { d: 1.6 }), at(3.05, 'breath', { d: .7, g: .1 }), at(3.05, 'cut'), at(3.12, 'gather', { n: 10 }), at(4.75, 'breath', { d: .6, g: .1 }), at(4.75, 'place'), at(4.82, 'gather', { n: 8 }), at(5.5, 'drift', { d: 1.1 }),
+    at(6.5, 'drift', { d: 1.6, g: .07, pan: [.6, -.2] }), at(7.2, 'notice'), at(9, 'breath', { d: .7, g: .14 }), at(9, 'cut', { g: .34 }), at(9.15, 'bars', { d: 1.3, n: 34 }), at(9.6, 'drift', { d: 1.2, g: .13 }), at(10.6, 'tick', { i: 1 }), at(11.05, 'tick', { i: 3 }),
+    at(12.5, 'card', { d: .7 }), at(13.05, 'type', { n: 24, d: 1.05 }), at(14.42, 'press'), at(15.3, 'breath', { d: .5, g: .09 }), at(15.3, 'card', { i: 1 }), at(15.65, 'gauge', { d: .95 }), at(17.35, 'press'), at(18, 'breath', { d: .5, g: .12 }), ...seq(3, i => at(18.05 + i * .1, 'card', { i, g: .1, d: .7 })), at(18.45, 'bell'), at(18.55, 'line', { d: 1.1 }), ...seq(4, i => at(18.95 + i * .16, 'tick', { i, g: .07 })),
+    at(20.7, 'place', { g: .5 }), at(20.85, 'gather', { n: 14, d: .6 }), at(22.96, 'gather', { n: 9, g: .03 }), at(23.4, 'drift', { d: 1.8, g: .05 })] };

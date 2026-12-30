@@ -1,0 +1,21 @@
+// Example for Molten light: a candle maker called Dusk, made for this example. One thought: an hour of light is an hour without a screen.
+import * as X from '/styles/molten-light/style.js';
+const { C, E, lerp, clamp, light, mark, say } = X;
+// the mark is one line: from the wick round the flame to its foot
+const bez = (a, b, c, d) => Array.from({ length: 40 }, (_, i) => { const t = i / 39, u = 1 - t; return [0, 1].map(j => u ** 3 * a[j] + 3 * u * u * t * b[j] + 3 * u * t * t * c[j] + t ** 3 * d[j]); });
+const FLAME = [...bez([.04, .26], [.30, .40], [.22, .70], [-.06, .68]), ...bez([-.06, .68], [-.44, .66], [-.56, .26], [-.40, -.08]).slice(1), ...bez([-.40, -.08], [-.24, -.42], [.10, -.52], [.02, -.98]).slice(1), ...bez([.02, -.98], [.52, -.66], [.72, -.10], [.64, .34]).slice(1), ...bez([.64, .34], [.56, .74], [.30, .94], [.0, .96]).slice(1)];
+const B = [0, .22, .42, .63, .86, 1.12, 1.42, 1.72, 2.06, 2.34, 3.0, 3.3, 3.6, 3.94, 4.3, 4.62, 6];
+const STEPS = ['put the phone away', 'strike one match', 'watch it settle', 'say very little', 'let it burn low'];
+export default { title: 'Dusk', dur: 6, fps: 60, shutter: .6, async setup(S) { await X.load({ hot: '#ff3345', path: FLAME, hole: [.1, .1] }); X.setup(S); },
+  draw(k, t, S) { const { W, H, tall } = S, cx = W / 2, cy = H / 2, i = Math.max(0, B.findLastIndex(b => t >= b - 1e-6)), u = t - B[i], len = (B[i + 1] ?? 6) - B[i], M = tall ? 136 : 132, F = tall ? 100 : 112, rx = cx + M * .60, push = Math.exp(-u * 9), T = u * 1.4 + .5 * (1 - push), o = { x: cx, y: cy, z: 1 + .16 * push, turn: .07 * push }, L = (n, q = {}) => light(k, n, { ...o, ...q, t: T + (q.t || 0) }), G = [.1, .1, 0, 0];
+    let tone = 'white', mx = cx, soft = 0;
+    if (i < 5) { [() => L('folds', { P: [0, 0, 0, 0], t: 2 }), () => L('ribbon', { t: 1.4 }), () => L('strands', { t: 3 }), () => L('stroke', { P: [.8, 0, 0, 0], Q: G }), () => L('fur', { t: 2 })][i](); if (i < 2) tone = 'ink'; say(k, 'How long is an hour?', tall ? cx : rx, tall ? cy + 176 : cy, tall ? 84 : 82, { align: tall ? 'center' : 'left', color: tone === 'ink' ? C.ink : C.white, on: i ? 1 : .8 + .2 * clamp(u / .1), off: i === 4 ? E.in2(clamp((u - len + .1) / .1)) : 0 }); }
+    else if (i < 8) { const j = i - 5, lv = [.36, -.30, -1.30], q = t - B[5]; light(k, 'rise', { x: cx, y: cy, t: q + 4, P: [lerp(j ? lv[j - 1] : 1.6, lv[j], E.out3(clamp(u / .32))) - u * .2, 0, 0, 0] }); tone = j === 2 ? 'ink' : 'white'; say(k, ['wax.', 'wick.', 'hush.'][j], rx, cy, F, { on: E.out2(clamp(u / .2)), off: E.in2(clamp((u - len + .07) / .07)), color: j === 2 ? C.ink : C.white }); }
+    else if (i === 8) L('tubes', { P: [.64, 0, 0, 0], Q: G });
+    // what we do instead: the pill opens out of the mark and is written in
+    else if (i === 9) { L('relief', { P: [0, (1 - E.out4(clamp(u / .4))) * .8, 0, 0], z: 1, t: 2 }); const e = E.out4(clamp(u / .34)), h = tall ? 156 : 200, w = lerp(h, tall ? 880 : 1220, e), x = cx - lerp(h / 2, tall ? 440 : 610, e), str = 'one hour, no screen', n = Math.floor(clamp((u - .12) / .36) * str.length), fs = tall ? 74 : 104; mx = x + h * .56; X.pill(k, x, cy - h / 2, w, h, { tint: .72 }); say(k, str.slice(0, n), mx + M * .56, cy, fs, { color: C.ink }); k.fillStyle = C.hot; k.fillRect(mx + M * .56 + X.wide(k, str.slice(0, n), fs) + 10, cy - fs * .5, 5, fs); tone = 'ink'; }
+    else if (i < 13) { const j = i - 10; light(k, ['glow', 'melt', 'glow'][j], { x: cx, y: cy, t: T + j * 2 + 3, z: 1 + .16 * push, P: [.8, 0, 0, 0] }); X.column(k, STEPS, j + .0 + E.out4(clamp(u / .26)) + (j ? 0 : 0), rx, cy, tall ? 62 : 92); }
+    else if (i === 13) L('discs', { dx: .06 * push });
+    else if (i === 14) L('melt', { P: [1 - E.in2(clamp(u / len)) * .85, 0, 0, 0], t: 5 });
+    else { const g = E.out3(clamp(u / .7)), e = E.io4(clamp((u - .24) / .4)), s = F * 1.5, full = M * 1.1 + X.wide(k, 'dusk', s); light(k, 'flutes', { x: cx, y: cy, t: u * 1.5 + 2, P: [1, g - .05 * Math.max(0, u - .7), 1.3, 0] }); mx = lerp(cx, cx - full / 2 + M * .5, e); soft = Math.sin(clamp((u - .24) / .4) * Math.PI) * 5; say(k, 'dusk', mx + M * .72, cy, s, { on: clamp((u - .38) / .28) }); say(k, 'An hour is one candle long.', cx, cy + (tall ? 200 : 176), tall ? 50 : 48, { on: E.out2(clamp((u - .7) / .4)), align: 'center', color: '#d8bcb8' }); }
+    mark(k, mx, cy, M * (1 + (i && i < 15 ? .1 * push : 0)), { tone, soft }); } };
